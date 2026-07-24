@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas VIII.5 | SMP Negeri 1 Babat Toman</title>
+
+<!-- Font Google Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   0. RESET & VARIABEL DASAR
+============================================================ */
+* { margin:0; padding:0; box-sizing:border-box; }
+:root{
+  --navy-deep:#071a35;
+  --navy:#0f2a52;
+  --blue:#1957c2;
+  --blue-bright:#2f7cf6;
+  --cyan:#22d3ee;
+  --cyan-soft:#7ee8fa;
+  --white:#ffffff;
+  --bg-light:#f3f7fc;
+  --ink:#0b1e3d;
+  --muted:#5c7091;
+  --border-soft: rgba(15,42,82,0.08);
+  --shadow-soft: 0 10px 30px rgba(15,42,82,0.08);
+  --shadow-hover: 0 20px 45px rgba(15,42,82,0.16);
+  --radius: 18px;
+  --transition: all .35s cubic-bezier(.4,0,.2,1);
+}
+html{ scroll-behavior:smooth; }
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  background:var(--bg-light);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{ max-width:100%; display:block; }
+a{ text-decoration:none; color:inherit; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+input, select, textarea{ font-family:inherit; }
+::selection{ background:var(--cyan); color:var(--navy-deep); }
+
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.section{ padding:100px 0; position:relative; }
+.section-alt{ background:var(--white); }
+.section-head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 56px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--blue-bright);
+  background:rgba(47,124,246,0.08);
+  padding:6px 16px;
+  border-radius:30px;
+  margin-bottom:16px;
+}
+.section-head h2{
+  font-size:clamp(28px,4vw,40px);
+  font-weight:700;
+  color:var(--navy-deep);
+  margin-bottom:14px;
+}
+.section-head p{ color:var(--muted); font-size:16px; }
+
+/* ============================================================
+   0b. MODE SITUS NONAKTIF (overlay realtime dari Admin)
+============================================================ */
+#maintenanceOverlay{
+  position:fixed; inset:0; z-index:9998;
+  background:linear-gradient(160deg,var(--navy-deep),var(--navy) 55%, var(--blue));
+  display:none; align-items:center; justify-content:center; text-align:center;
+  padding:30px;
+}
+#maintenanceOverlay.active{ display:flex; }
+.maintenance-box{ max-width:460px; }
+.maintenance-box i{
+  font-size:52px; color:var(--cyan); margin-bottom:22px;
+  display:inline-block; animation:float 4s ease-in-out infinite;
+}
+.maintenance-box h2{ color:#fff; font-size:clamp(24px,4vw,32px); font-weight:700; margin-bottom:14px; }
+.maintenance-box p{ color:rgba(255,255,255,0.75); font-size:15px; margin-bottom:26px; }
+
+/* ============================================================
+   1. LOADING SCREEN
+============================================================ */
+#loading-screen{
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(135deg,var(--navy-deep),var(--navy) 55%, var(--blue));
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:22px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loading-screen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+.loader-ring{
+  width:70px; height:70px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.15);
+  border-top-color:var(--cyan);
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.loader-text{
+  color:#fff; font-weight:600; letter-spacing:2px; font-size:14px; text-transform:uppercase;
+  opacity:.85;
+}
+.loader-brand{
+  color:#fff; font-weight:700; font-size:22px; letter-spacing:1px;
+}
+.loader-brand span{ color:var(--cyan); }
+
+/* ============================================================
+   2. NAVBAR
+============================================================ */
+.navbar{
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  padding:18px 0;
+  transition:var(--transition);
+}
+.navbar.scrolled{
+  padding:12px 0;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 6px 24px rgba(15,42,82,0.08);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.nav-logo{
+  display:flex; align-items:center; gap:12px;
+  font-weight:700; font-size:17px;
+  color:var(--white);
+  transition:var(--transition);
+}
+.navbar.scrolled .nav-logo{ color:var(--navy-deep); }
+.nav-logo .logo-icon{
+  width:42px; height:42px; border-radius:12px;
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:18px; font-weight:700;
+  box-shadow:0 6px 16px rgba(47,124,246,0.35);
+}
+.nav-logo small{ display:block; font-weight:400; font-size:11px; opacity:.75; }
+
+.nav-menu{
+  display:flex; align-items:center; gap:6px;
+}
+.nav-menu a{
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:14.5px; font-weight:500;
+  color:#fff;
+  transition:var(--transition);
+  white-space:nowrap;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.navbar.scrolled .nav-menu a{ color:var(--navy); }
+.nav-menu a:hover, .nav-menu a.active{
+  background:rgba(255,255,255,0.18);
+}
+.navbar.scrolled .nav-menu a:hover, .navbar.scrolled .nav-menu a.active{
+  background:rgba(47,124,246,0.1);
+  color:var(--blue-bright);
+}
+.nav-toggle{
+  display:none;
+  width:44px; height:44px;
+  border-radius:12px;
+  align-items:center; justify-content:center;
+  color:#fff; font-size:20px;
+  background:rgba(255,255,255,0.12);
+}
+.navbar.scrolled .nav-toggle{ color:var(--navy-deep); background:rgba(15,42,82,0.06); }
+
+/* ============================================================
+   3. HERO
+============================================================ */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg,var(--navy-deep) 0%, var(--navy) 45%, var(--blue) 100%);
+  padding:140px 0 80px;
+}
+.hero-glow{
+  position:absolute; border-radius:50%; filter:blur(90px);
+  opacity:.55; pointer-events:none;
+  animation:float 9s ease-in-out infinite;
+}
+.glow1{ width:420px; height:420px; background:var(--cyan); top:-120px; left:-120px; }
+.glow2{ width:380px; height:380px; background:var(--blue-bright); bottom:-140px; right:-80px; animation-delay:2s; }
+.glow3{ width:260px; height:260px; background:var(--cyan-soft); top:40%; right:10%; animation-delay:4s; opacity:.35; }
+@keyframes float{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(20px,-30px) scale(1.08); }
+}
+.hero-inner{
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:26px;
+}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--cyan-soft); font-size:13px; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:8px 18px; border-radius:30px;
+}
+.hero h1{
+  color:#fff;
+  font-size:clamp(42px,8vw,84px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-1px;
+  background:linear-gradient(135deg,#fff, var(--cyan-soft));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero h2{
+  color:rgba(255,255,255,0.92);
+  font-weight:500; font-size:clamp(16px,2.5vw,22px);
+}
+.hero-tagline{
+  color:var(--cyan-soft);
+  font-weight:600; font-size:15px; letter-spacing:3px; text-transform:uppercase;
+}
+.hero-cta{
+  margin-top:14px;
+  display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+}
+.btn{
+  position:relative; overflow:hidden;
+  padding:15px 34px;
+  border-radius:50px;
+  font-weight:600; font-size:15px;
+  display:inline-flex; align-items:center; gap:10px;
+  transition:var(--transition);
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  color:#fff;
+  box-shadow:0 10px 30px rgba(47,124,246,0.4);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 36px rgba(47,124,246,0.5); }
+.btn-ghost{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.25);
+  color:#fff;
+}
+.btn-ghost:hover{ background:rgba(255,255,255,0.18); transform:translateY(-3px); }
+
+.ripple{
+  position:absolute; border-radius:50%;
+  background:rgba(255,255,255,0.55);
+  transform:scale(0); animation:ripple-anim .6s ease-out;
+  pointer-events:none;
+}
+@keyframes ripple-anim{ to{ transform:scale(3); opacity:0; } }
+
+/* Kartu ID digital - elemen signature hero */
+.hero-card{
+  margin-top:36px;
+  width:min(360px,88vw);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:22px 26px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 20px 50px rgba(7,26,53,0.4);
+}
+.hero-card .clock{
+  font-size:30px; font-weight:700; color:#fff; letter-spacing:1px;
+  font-variant-numeric:tabular-nums;
+}
+.hero-card .date{ font-size:12.5px; color:var(--cyan-soft); margin-top:4px; }
+.hero-card .divider{ width:1px; height:44px; background:rgba(255,255,255,0.2); }
+.hero-card .id-label{ font-size:11px; color:rgba(255,255,255,0.6); letter-spacing:1px; text-transform:uppercase; }
+.hero-card .id-value{ font-size:14.5px; color:#fff; font-weight:600; margin-top:3px; }
+
+.scroll-cue{
+  position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  color:rgba(255,255,255,0.6); font-size:22px;
+  animation:bounce 2s infinite;
+}
+@keyframes bounce{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,8px); } }
+
+/* ============================================================
+   4. SCROLL REVEAL ANIMASI
+============================================================ */
+.reveal{ opacity:0; transform:translateY(36px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+.reveal.zoom{ transform:scale(.9); }
+.reveal.zoom.visible{ transform:scale(1); }
+.reveal-delay-1{ transition-delay:.1s; }
+.reveal-delay-2{ transition-delay:.2s; }
+.reveal-delay-3{ transition-delay:.3s; }
+.reveal-delay-4{ transition-delay:.4s; }
+
+/* ============================================================
+   5. TENTANG
+============================================================ */
+.about-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+}
+.about-text p{ color:var(--muted); font-size:16px; margin-bottom:16px; }
+.about-visual{
+  background:linear-gradient(135deg,var(--navy-deep),var(--blue));
+  border-radius:24px;
+  padding:44px;
+  color:#fff;
+  position:relative; overflow:hidden;
+  box-shadow:var(--shadow-soft);
+}
+.about-visual::after{
+  content:''; position:absolute; width:220px; height:220px; border-radius:50%;
+  background:var(--cyan); opacity:.25; filter:blur(60px); top:-60px; right:-60px;
+}
+.about-visual h3{ font-size:22px; margin-bottom:10px; position:relative; z-index:2; }
+.about-visual p{ opacity:.85; font-size:14.5px; position:relative; z-index:2; }
+.about-quote{
+  margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.2);
+  font-style:italic; opacity:.9; font-size:14px; position:relative; z-index:2;
+}
+
+/* ============================================================
+   6. GLASS CARD & CARD UMUM
+============================================================ */
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--border-soft);
+  box-shadow:var(--shadow-soft);
+  transition:var(--transition);
+}
+.card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+
+.glass{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.5);
+}
+
+/* ============================================================
+   7. STATISTIK
+============================================================ */
+.stats-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+}
+.stat-card{
+  padding:36px 24px; text-align:center;
+}
+.stat-icon{
+  width:60px; height:60px; margin:0 auto 18px;
+  border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; color:#fff;
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+}
+.stat-number{ font-size:32px; font-weight:800; color:var(--navy-deep); }
+.stat-label{ color:var(--muted); font-size:14px; margin-top:6px; font-weight:500; }
+
+/* ============================================================
+   8. SISWA
+============================================================ */
+.siswa-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:22px;
+}
+.siswa-card{
+  padding:26px 20px; text-align:center;
+}
+.siswa-avatar{
+  width:64px; height:64px; margin:0 auto 14px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--blue-bright));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:700; font-size:20px;
+}
+.siswa-name{ font-weight:600; font-size:15px; }
+.siswa-no{ color:var(--muted); font-size:12.5px; margin-top:4px; }
+
+.empty-state{
+  text-align:center; padding:60px 20px; color:var(--muted);
+  border:2px dashed var(--border-soft); border-radius:var(--radius);
+  grid-column:1/-1;
+}
+.empty-state i{ font-size:38px; color:var(--cyan); margin-bottom:14px; display:block; }
+
+/* ============================================================
+   9. MATA PELAJARAN
+============================================================ */
+.mapel-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px;
+}
+.mapel-card{
+  padding:24px; display:flex; align-items:center; gap:16px;
+}
+.mapel-icon{
+  width:50px; height:50px; border-radius:14px; flex-shrink:0;
+  background:rgba(47,124,246,0.1); color:var(--blue-bright);
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.mapel-name{ font-weight:600; font-size:15px; }
+
+/* ============================================================
+   10. JADWAL BESOK & PIKET
+============================================================ */
+.split-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:30px;
+}
+.panel{ padding:30px; }
+.panel-title{
+  display:flex; align-items:center; gap:10px;
+  font-size:18px; font-weight:700; margin-bottom:20px; color:var(--navy-deep);
+}
+.panel-title i{ color:var(--cyan); }
+.jadwal-badge{
+  display:inline-block; margin-bottom:16px;
+  background:rgba(34,211,238,0.12); color:#0891b2;
+  padding:6px 14px; border-radius:20px; font-size:12.5px; font-weight:600;
+}
+.jadwal-row{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 0; border-bottom:1px solid var(--border-soft);
+}
+.jadwal-row:last-child{ border-bottom:none; }
+.jam-badge{
+  width:44px; height:44px; flex-shrink:0; border-radius:12px;
+  background:var(--navy-deep); color:var(--cyan-soft);
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;
+}
+.jadwal-mapel{ font-weight:600; font-size:14.5px; }
+.piket-row{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 0; border-bottom:1px solid var(--border-soft);
+}
+.piket-row:last-child{ border-bottom:none; }
+.piket-hari{ font-weight:600; font-size:14.5px; }
+.piket-nama{ color:var(--muted); font-size:13.5px; text-align:right; }
+
+/* ============================================================
+   11. STRUKTUR
+============================================================ */
+.struktur-wrap{ display:flex; flex-direction:column; align-items:center; gap:24px; }
+.struktur-top{ display:flex; justify-content:center; }
+.struktur-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:24px; }
+.struktur-card{
+  width:210px; padding:26px 18px; text-align:center;
+}
+.struktur-card.wali{ width:240px; border:2px solid var(--cyan); }
+.struktur-icon{
+  width:56px; height:56px; margin:0 auto 12px; border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.struktur-role{ font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--blue-bright); font-weight:600; }
+.struktur-name{ font-weight:700; font-size:15px; margin-top:6px; }
+
+/* ============================================================
+   12. GALERI & PRESTASI
+============================================================ */
+.galeri-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px;
+}
+.galeri-item{
+  aspect-ratio:1/1; border-radius:16px; overflow:hidden;
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+}
+.prestasi-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px;
+}
+.prestasi-card{ padding:26px; display:flex; gap:16px; align-items:flex-start; }
+
+/* ============================================================
+   13. ADMIN
+============================================================ */
+.admin-wrap{ max-width:460px; margin:0 auto; }
+.login-card{ padding:44px 36px; text-align:center; }
+.login-icon{
+  width:70px; height:70px; margin:0 auto 20px; border-radius:20px;
+  background:linear-gradient(135deg,var(--navy-deep),var(--blue-bright));
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px;
+}
+.form-group{ text-align:left; margin-bottom:18px; }
+.form-group label{ display:block; font-size:13.5px; font-weight:600; margin-bottom:7px; color:var(--navy-deep); }
+.form-group input, .form-group textarea, .form-group select{
+  width:100%; padding:13px 16px; border-radius:12px;
+  border:1.5px solid var(--border-soft);
+  font-size:14.5px; transition:var(--transition);
+  background:var(--bg-light);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{
+  outline:none; border-color:var(--blue-bright); background:#fff;
+  box-shadow:0 0 0 4px rgba(47,124,246,0.12);
+}
+.form-hint{ font-size:12.5px; color:var(--muted); margin-top:14px; }
+.form-error{ color:#e11d48; font-size:13px; margin-top:10px; display:none; }
+
+.admin-dashboard{ display:none; }
+.admin-dashboard.active{ display:block; }
+.admin-topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:14px;
+  margin-bottom:36px;
+  padding:22px 26px;
+  background:linear-gradient(135deg,var(--navy-deep),var(--blue));
+  border-radius:var(--radius);
+  color:#fff;
+}
+.admin-topbar h3{ font-size:18px; }
+.admin-topbar p{ font-size:13px; opacity:.8; }
+.admin-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+.btn-sm{
+  padding:10px 18px; border-radius:30px; font-size:13.5px; font-weight:600;
+  display:inline-flex; align-items:center; gap:8px; transition:var(--transition);
+  position:relative; overflow:hidden;
+}
+.btn-danger{ background:rgba(225,29,72,0.15); color:#fca5b5; }
+.btn-danger:hover{ background:rgba(225,29,72,0.28); }
+.btn-light{ background:rgba(255,255,255,0.15); color:#fff; }
+.btn-light:hover{ background:rgba(255,255,255,0.28); }
+.btn-cyan{ background:var(--cyan); color:var(--navy-deep); }
+.btn-cyan:hover{ filter:brightness(1.08); }
+
+.admin-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.admin-tab{
+  padding:10px 20px; border-radius:30px; font-size:13.5px; font-weight:600;
+  background:var(--white); border:1.5px solid var(--border-soft); color:var(--muted);
+  transition:var(--transition);
+}
+.admin-tab.active{ background:var(--navy-deep); color:#fff; border-color:var(--navy-deep); }
+.admin-panel{ display:none; padding:30px; }
+.admin-panel.active{ display:block; }
+.admin-panel-head{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  margin-bottom:22px;
+}
+.admin-list-row{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:14px 16px; border-radius:12px;
+  background:var(--bg-light); margin-bottom:10px;
+}
+.admin-list-info{ font-size:14px; font-weight:500; }
+.admin-list-info small{ display:block; color:var(--muted); font-weight:400; font-size:12px; margin-top:2px;}
+.admin-list-btns{ display:flex; gap:8px; flex-shrink:0; }
+.icon-btn{
+  width:34px; height:34px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(15,42,82,0.06); color:var(--navy); font-size:13.5px;
+  transition:var(--transition);
+}
+.icon-btn:hover{ background:var(--blue-bright); color:#fff; }
+.icon-btn.danger:hover{ background:#e11d48; color:#fff; }
+.form-row-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* ============================================================
+   14. MODAL
+============================================================ */
+.modal-overlay{
+  position:fixed; inset:0; z-index:2000;
+  background:rgba(7,26,53,0.55);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition:var(--transition);
+  padding:20px;
+}
+.modal-overlay.active{ opacity:1; visibility:visible; }
+.modal-box{
+  background:#fff; border-radius:20px; width:100%; max-width:440px;
+  padding:32px; transform:translateY(30px) scale(.96); transition:var(--transition);
+  max-height:88vh; overflow-y:auto;
+}
+.modal-overlay.active .modal-box{ transform:translateY(0) scale(1); }
+.modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.modal-head h3{ font-size:19px; font-weight:700; }
+.modal-close{ width:34px; height:34px; border-radius:50%; background:var(--bg-light); display:flex; align-items:center; justify-content:center; }
+.modal-close:hover{ background:#e11d48; color:#fff; }
+.modal-footer{ display:flex; gap:12px; margin-top:22px; }
+.modal-footer .btn-sm{ flex:1; justify-content:center; padding:12px; }
+.btn-outline{ background:transparent; border:1.5px solid var(--border-soft); color:var(--navy); }
+.btn-outline:hover{ background:var(--bg-light); }
+.btn-solid{ background:linear-gradient(135deg,var(--blue-bright),var(--cyan)); color:#fff; }
+
+/* ============================================================
+   15. TOAST
+============================================================ */
+.toast-wrap{
+  position:fixed; bottom:26px; right:26px; z-index:3000;
+  display:flex; flex-direction:column; gap:12px;
+}
+.toast{
+  display:flex; align-items:center; gap:12px;
+  background:#fff; padding:16px 20px; border-radius:14px;
+  box-shadow:0 14px 34px rgba(15,42,82,0.2);
+  font-size:14px; font-weight:500; min-width:260px;
+  border-left:4px solid var(--blue-bright);
+  animation:toast-in .35s ease;
+}
+.toast.success{ border-left-color:#10b981; }
+.toast.error{ border-left-color:#e11d48; }
+.toast i{ font-size:18px; color:var(--blue-bright); }
+.toast.success i{ color:#10b981; }
+.toast.error i{ color:#e11d48; }
+.toast.hide{ animation:toast-out .35s ease forwards; }
+@keyframes toast-in{ from{ opacity:0; transform:translateX(40px);} to{ opacity:1; transform:translateX(0);} }
+@keyframes toast-out{ to{ opacity:0; transform:translateX(40px);} }
+
+/* ============================================================
+   16. BACK TO TOP
+============================================================ */
+#back-to-top{
+  position:fixed; bottom:26px; left:26px; z-index:900;
+  width:48px; height:48px; border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  color:#fff; font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 26px rgba(47,124,246,0.4);
+  opacity:0; visibility:hidden; transform:translateY(20px);
+  transition:var(--transition);
+}
+#back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+#back-to-top:hover{ transform:translateY(-4px); }
+
+/* ============================================================
+   17. FOOTER
+============================================================ */
+footer{
+  background:linear-gradient(160deg,var(--navy-deep),var(--navy));
+  color:#fff; padding:70px 0 26px;
+}
+.footer-grid{
+  display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;
+  padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.footer-brand{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.footer-brand span{ font-weight:700; font-size:17px; }
+.footer-col p, .footer-col a{ color:rgba(255,255,255,0.65); font-size:14px; margin-bottom:10px; display:block; transition:var(--transition); }
+.footer-col a:hover{ color:var(--cyan-soft); }
+.footer-col h4{ font-size:14.5px; margin-bottom:16px; letter-spacing:1px; text-transform:uppercase; color:var(--cyan-soft); }
+.footer-bottom{
+  padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  color:rgba(255,255,255,0.5); font-size:13px;
+}
+.footer-socials{ display:flex; gap:10px; }
+.footer-socials a{
+  width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+}
+.footer-socials a:hover{ background:var(--cyan); color:var(--navy-deep); }
+
+/* ============================================================
+   18. RESPONSIVE
+============================================================ */
+@media (max-width:1024px){
+  .about-grid{ grid-template-columns:1fr; }
+  .split-grid{ grid-template-columns:1fr; }
+  .stats-grid{ grid-template-columns:repeat(2,1fr); }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:860px){
+  .nav-menu{
+    position:fixed; top:0; right:-100%; width:78%; max-width:320px; height:100vh;
+    background:#fff; flex-direction:column; align-items:stretch;
+    padding:100px 26px 30px; gap:6px; transition:right .4s ease;
+    box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+  }
+  .nav-menu.open{ right:0; }
+  .nav-menu a{ color:var(--navy-deep); padding:14px 18px; border-radius:12px; }
+  .nav-menu a:hover, .nav-menu a.active{ background:var(--bg-light); color:var(--blue-bright); }
+  .nav-toggle{ display:flex; }
+  .nav-overlay{
+    display:none; position:fixed; inset:0; background:rgba(7,26,53,0.4); z-index:998;
+  }
+  .nav-overlay.active{ display:block; }
+}
+@media (max-width:640px){
+  .section{ padding:70px 0; }
+  .stats-grid{ grid-template-columns:1fr 1fr; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .hero-card{ flex-direction:column; gap:16px; text-align:center; }
+  .hero-card .divider{ width:60%; height:1px; }
+  .form-row-2{ grid-template-columns:1fr; }
+  #back-to-top{ width:42px; height:42px; font-size:16px; bottom:18px; left:18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     OVERLAY MODE SITUS NONAKTIF (dikendalikan Admin, realtime)
+============================================================ -->
+<div id="maintenanceOverlay">
+  <div class="maintenance-box">
+    <i class="fa-solid fa-power-off"></i>
+    <h2>Situs Sedang Nonaktif</h2>
+    <p id="maintenanceMsg">Website Kelas VIII.5 sedang dinonaktifkan sementara oleh Admin. Silakan coba lagi nanti.</p>
+    <a href="#admin" id="maintenanceLoginBtn" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.3);" data-ripple><i class="fa-solid fa-right-to-bracket"></i> Login Admin</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     LOADING SCREEN
+============================================================ -->
+<div id="loading-screen">
+  <div class="loader-brand">VIII.5<span>.</span></div>
+  <div class="loader-ring"></div>
+  <div class="loader-text">Memuat Kelas...</div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#beranda" class="nav-logo">
+      <div class="logo-icon">8.5</div>
+      <div>
+        Kelas VIII.5
+        <small>SMPN 1 Babat Toman</small>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#beranda" class="nav-link active"><i class="fa-solid fa-house"></i> Beranda</a></li>
+      <li><a href="#siswa" class="nav-link"><i class="fa-solid fa-user-graduate"></i> Siswa</a></li>
+      <li><a href="#mapel" class="nav-link"><i class="fa-solid fa-book"></i> Mata Pelajaran</a></li>
+      <li><a href="#struktur" class="nav-link"><i class="fa-solid fa-school"></i> Struktur</a></li>
+      <li><a href="#tim" class="nav-link"><i class="fa-solid fa-users"></i> Tim</a></li>
+      <li><a href="#admin" class="nav-link"><i class="fa-solid fa-gear"></i> Admin</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="beranda">
+  <span class="hero-glow glow1"></span>
+  <span class="hero-glow glow2"></span>
+  <span class="hero-glow glow3"></span>
+  <div class="container hero-inner">
+    <span class="hero-badge reveal visible"><i class="fa-solid fa-graduation-cap"></i> Tahun Ajaran Aktif</span>
+    <h1 class="reveal visible">KELAS VIII.5</h1>
+    <h2 class="reveal visible">SMP Negeri 1 Babat Toman</h2>
+    <p class="hero-tagline reveal visible">Belajar • Berkarya • Bersama</p>
+    <div class="hero-cta reveal visible">
+      <a href="#tentang" class="btn btn-primary" data-ripple><i class="fa-solid fa-arrow-down"></i> Lihat Selengkapnya</a>
+      <a href="#siswa" class="btn btn-ghost" data-ripple><i class="fa-solid fa-users"></i> Daftar Siswa</a>
+    </div>
+
+    <!-- Signature element: kartu ID digital kelas dengan jam & tanggal live -->
+    <div class="hero-card reveal visible">
+      <div>
+        <div class="clock" id="liveClock">00:00:00</div>
+        <div class="date" id="liveDate">Memuat tanggal...</div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="id-label">Wali Kelas</div>
+        <div class="id-value" id="heroWali">Nurmalisa</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ============================================================
+     TENTANG
+============================================================ -->
+<section class="section" id="tentang">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <div class="eyebrow"><i class="fa-solid fa-book-open"></i> Tentang Kami</div>
+      <h2 style="font-size:clamp(26px,4vw,36px); font-weight:700; margin-bottom:18px; color:var(--navy-deep);">Satu Kelas, Satu Tujuan</h2>
+      <p id="tentangP1">Kelas VIII.5 SMP Negeri 1 Babat Toman adalah kelas yang kompak dan saling mendukung satu sama lain. Setiap siswa memiliki peran dalam menciptakan suasana belajar yang nyaman dan menyenangkan.</p>
+      <p id="tentangP2">Kami percaya bahwa belajar bersama membuat setiap tantangan terasa lebih ringan. Dengan semangat kekeluargaan, kelas ini terus berusaha berkarya dan berprestasi di berbagai bidang.</p>
+    </div>
+    <div class="about-visual reveal reveal-delay-1">
+      <h3><i class="fa-solid fa-quote-left"></i> Semangat Kelas</h3>
+      <p id="tentangP3">Kekompakan adalah kekuatan kami. Kami saling membantu dalam belajar, berbagi ide dalam berkarya, dan tumbuh bersama sebagai satu keluarga besar VIII.5.</p>
+      <div class="about-quote" id="tentangQuote">"Belajar bersama, tumbuh bersama, menuju kelulusan dengan kenangan terbaik."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATISTIK
+============================================================ -->
+<section class="section section-alt" id="statistik">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-chart-simple"></i> Sekilas Data</div>
+      <h2>Statistik Kelas</h2>
+      <p>Gambaran singkat mengenai Kelas VIII.5</p>
+    </div>
+    <div class="stats-grid">
+      <div class="card stat-card reveal reveal-delay-1">
+        <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+        <div class="stat-number" data-count="31">0</div>
+        <div class="stat-label">Jumlah Siswa</div>
+      </div>
+      <div class="card stat-card reveal reveal-delay-2">
+        <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-number" data-count="10">0</div>
+        <div class="stat-label">Mata Pelajaran</div>
+      </div>
+      <div class="card stat-card reveal reveal-delay-3">
+        <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="stat-number" id="statWali" style="font-size:19px;">Nurmalisa</div>
+        <div class="stat-label">Wali Kelas</div>
+      </div>
+      <div class="card stat-card reveal reveal-delay-4">
+        <div class="stat-icon"><i class="fa-solid fa-school"></i></div>
+        <div class="stat-number" style="font-size:14px;">SMP Negeri 1<br>Babat Toman</div>
+        <div class="stat-label">Sekolah</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DAFTAR SISWA
+============================================================ -->
+<section class="section" id="siswa">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-users"></i> Anggota Kelas</div>
+      <h2>Daftar Siswa</h2>
+      <p>Seluruh siswa-siswi Kelas VIII.5 SMP Negeri 1 Babat Toman</p>
+    </div>
+    <div class="siswa-grid reveal" id="siswaGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MATA PELAJARAN
+============================================================ -->
+<section class="section section-alt" id="mapel">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-book"></i> Kurikulum</div>
+      <h2>Mata Pelajaran</h2>
+      <p>Daftar mata pelajaran yang dipelajari Kelas VIII.5</p>
+    </div>
+    <div class="mapel-grid reveal" id="mapelGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     JADWAL BESOK & PIKET
+============================================================ -->
+<section class="section" id="jadwal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-calendar-days"></i> Agenda Kelas</div>
+      <h2>Jadwal & Piket</h2>
+      <p>Informasi jadwal pelajaran besok dan jadwal piket harian</p>
+    </div>
+    <div class="split-grid">
+      <div class="card panel reveal">
+        <div class="panel-title"><i class="fa-solid fa-calendar-day"></i> Jadwal Besok</div>
+        <div class="jadwal-badge" id="jadwalBesokLabel">Memuat...</div>
+        <div id="jadwalBesokList"></div>
+      </div>
+      <div class="card panel reveal reveal-delay-1">
+        <div class="panel-title"><i class="fa-solid fa-broom"></i> Jadwal Piket</div>
+        <div id="piketList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRUKTUR
+============================================================ -->
+<section class="section section-alt" id="struktur">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-sitemap"></i> Organisasi</div>
+      <h2>Struktur Kelas</h2>
+      <p>Susunan pengurus Kelas VIII.5</p>
+    </div>
+    <div class="struktur-wrap reveal" id="strukturWrap"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TIM (GALERI & PRESTASI)
+============================================================ -->
+<section class="section" id="tim">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-images"></i> Dokumentasi</div>
+      <h2>Galeri Kelas</h2>
+      <p>Momen dan kegiatan Kelas VIII.5</p>
+    </div>
+    <div class="galeri-grid reveal" id="galeriGrid"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><i class="fa-solid fa-trophy"></i> Pencapaian</div>
+      <h2>Prestasi</h2>
+      <p>Penghargaan dan pencapaian Kelas VIII.5</p>
+    </div>
+    <div class="prestasi-grid reveal" id="prestasiGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ADMIN
+============================================================ -->
+<section class="section" id="admin">
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div class="admin-wrap" id="adminLoginWrap">
+      <div class="card login-card reveal">
+        <div class="login-icon"><i class="fa-solid fa-lock"></i></div>
+        <h2 style="font-size:24px; margin-bottom:8px;">Login Admin</h2>
+        <p style="color:var(--muted); font-size:14px; margin-bottom:26px;">Masuk untuk mengelola data Kelas VIII.5</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Password Admin</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="off" required>
+          </div>
+          <div class="form-error" id="loginError">Password salah.</div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" data-ripple>
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk
+          </button>
+          <div class="form-hint">Demo akses password: <b>admin123</b></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin-dashboard" id="adminDashboard">
+      <div class="admin-topbar">
+        <div>
+          <h3><i class="fa-solid fa-gauge"></i> Dashboard Admin</h3>
+          <p>Kelola seluruh data website Kelas VIII.5</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-sm" id="siteStatusBtn" data-ripple><i class="fa-solid fa-power-off"></i> <span id="siteStatusLabel">Nonaktifkan Situs</span></button>
+          <button class="btn-sm btn-danger" id="resetDataBtn" data-ripple><i class="fa-solid fa-rotate-left"></i> Reset Data</button>
+          <button class="btn-sm btn-light" id="logoutBtn" data-ripple><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin:-22px 0 24px;"><i class="fa-solid fa-circle-info"></i> Tombol status situs berlaku langsung (realtime) untuk semua tab/jendela yang terbuka di browser dan perangkat ini. Karena website ini berjalan tanpa server/database pusat, mode nonaktif tidak otomatis berlaku di perangkat lain kecuali situs memang di-hosting bersama dengan penyimpanan data terpusat.</p>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tabInfo">Informasi Kelas</button>
+        <button class="admin-tab" data-tab="tabSiswa">Siswa</button>
+        <button class="admin-tab" data-tab="tabMapel">Mata Pelajaran</button>
+        <button class="admin-tab" data-tab="tabJadwal">Jadwal Besok</button>
+        <button class="admin-tab" data-tab="tabPiket">Piket</button>
+        <button class="admin-tab" data-tab="tabStruktur">Struktur</button>
+        <button class="admin-tab" data-tab="tabTentang">Tentang &amp; Footer</button>
+        <button class="admin-tab" data-tab="tabGaleri">Galeri</button>
+        <button class="admin-tab" data-tab="tabPrestasi">Prestasi</button>
+      </div>
+
+      <!-- TAB: Informasi Kelas -->
+      <div class="card admin-panel active" id="tabInfo">
+        <div class="admin-panel-head"><h3><i class="fa-solid fa-circle-info"></i> Informasi Kelas</h3></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Nama Sekolah</label><input type="text" id="infoSekolah"></div>
+          <div class="form-group"><label>Kelas</label><input type="text" id="infoKelas"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Wali Kelas</label><input type="text" id="infoWali"></div>
+          <div class="form-group"><label>Jumlah Siswa</label><input type="number" id="infoJumlahSiswa"></div>
+        </div>
+        <div class="form-group"><label>Jumlah Mata Pelajaran</label><input type="number" id="infoJumlahMapel"></div>
+        <button class="btn-sm btn-cyan" id="saveInfoBtn" data-ripple><i class="fa-solid fa-floppy-disk"></i> Simpan Informasi</button>
+      </div>
+
+      <!-- TAB: Siswa -->
+      <div class="card admin-panel" id="tabSiswa">
+        <div class="admin-panel-head">
+          <h3><i class="fa-solid fa-user-graduate"></i> Kelola Siswa</h3>
+          <button class="btn-sm btn-cyan" id="addSiswaBtn" data-ripple><i class="fa-solid fa-plus"></i> Tambah Siswa</button>
+        </div>
+        <div id="adminSiswaList"></div>
+      </div>
+
+      <!-- TAB: Mata Pelajaran -->
+      <div class="card admin-panel" id="tabMapel">
+        <div class="admin-panel-head">
+          <h3><i class="fa-solid fa-book"></i> Kelola Mata Pelajaran</h3>
+          <button class="btn-sm btn-cyan" id="addMapelBtn" data-ripple><i class="fa-solid fa-plus"></i> Tambah Mapel</button>
+        </div>
+        <div id="adminMapelList"></div>
+      </div>
+
+      <!-- TAB: Jadwal Besok -->
+      <div class="card admin-panel" id="tabJadwal">
+        <div class="admin-panel-head">
+          <h3><i class="fa-solid fa-calendar-day"></i> Kelola Jadwal Besok</h3>
+          <button class="btn-sm btn-cyan" id="addJadwalBtn" data-ripple><i class="fa-solid fa-plus"></i> Tambah Jam</button>
+        </div>
+        <div id="adminJadwalList"></div>
+      </div>
+
+      <!-- TAB: Piket -->
+      <div class="card admin-panel" id="tabPiket">
+        <div class="admin-panel-head"><h3><i class="fa-solid fa-broom"></i> Kelola Jadwal Piket</h3></div>
+        <div id="adminPiketList"></div>
+      </div>
+
+      <!-- TAB: Struktur -->
+      <div class="card admin-panel" id="tabStruktur">
+        <div class="admin-panel-head"><h3><i class="fa-solid fa-sitemap"></i> Kelola Struktur Kelas</h3></div>
+        <div class="form-group"><label>Wali Kelas</label><input type="text" id="strukturWali"></div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Ketua Kelas</label><input type="text" id="strukturKetua"></div>
+          <div class="form-group"><label>Wakil Ketua</label><input type="text" id="strukturWakil"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Sekretaris</label><input type="text" id="strukturSekretaris"></div>
+          <div class="form-group"><label>Bendahara</label><input type="text" id="strukturBendahara"></div>
+        </div>
+        <button class="btn-sm btn-cyan" id="saveStrukturBtn" data-ripple><i class="fa-solid fa-floppy-disk"></i> Simpan Struktur</button>
+      </div>
+
+      <!-- TAB: Tentang & Footer -->
+      <div class="card admin-panel" id="tabTentang">
+        <div class="admin-panel-head"><h3><i class="fa-solid fa-file-lines"></i> Kelola Teks Tentang &amp; Footer</h3></div>
+        <div class="form-group"><label>Paragraf 1 (Tentang)</label><textarea id="tentangFldP1" rows="3"></textarea></div>
+        <div class="form-group"><label>Paragraf 2 (Tentang)</label><textarea id="tentangFldP2" rows="3"></textarea></div>
+        <div class="form-group"><label>Paragraf Semangat Kelas</label><textarea id="tentangFldP3" rows="2"></textarea></div>
+        <div class="form-group"><label>Kutipan Kelas</label><input type="text" id="tentangFldQuote"></div>
+        <div class="form-group"><label>Deskripsi Footer</label><textarea id="footerFldDeskripsi" rows="2"></textarea></div>
+        <div class="form-group"><label>Alamat Footer</label><input type="text" id="footerFldAlamat"></div>
+        <button class="btn-sm btn-cyan" id="saveTentangBtn" data-ripple><i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan</button>
+      </div>
+
+      <!-- TAB: Galeri -->
+      <div class="card admin-panel" id="tabGaleri">
+        <div class="admin-panel-head">
+          <h3><i class="fa-solid fa-images"></i> Kelola Galeri</h3>
+          <button class="btn-sm btn-cyan" id="addGaleriBtn" data-ripple><i class="fa-solid fa-plus"></i> Tambah Foto</button>
+        </div>
+        <div id="adminGaleriList"></div>
+      </div>
+
+      <!-- TAB: Prestasi -->
+      <div class="card admin-panel" id="tabPrestasi">
+        <div class="admin-panel-head">
+          <h3><i class="fa-solid fa-trophy"></i> Kelola Prestasi</h3>
+          <button class="btn-sm btn-cyan" id="addPrestasiBtn" data-ripple><i class="fa-solid fa-plus"></i> Tambah Prestasi</button>
+        </div>
+        <div id="adminPrestasiList"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <span>Kelas VIII.5</span>
+        </div>
+        <p id="footerDeskripsi">Website resmi Kelas VIII.5 SMP Negeri 1 Babat Toman. Tempat kami berbagi informasi, kegiatan, dan kebersamaan.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a>
+        <a href="#siswa">Siswa</a>
+        <a href="#mapel">Mata Pelajaran</a>
+        <a href="#struktur">Struktur</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sekolah</h4>
+        <p><i class="fa-solid fa-location-dot"></i> <span id="footerAlamat">Babat Toman, Musi Banyuasin</span></p>
+        <p><i class="fa-solid fa-school"></i> SMP Negeri 1 Babat Toman</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear"></span> Kelas VIII.5 — SMP Negeri 1 Babat Toman</span>
+      <span>Dibuat dengan <i class="fa-solid fa-heart" style="color:var(--cyan-soft);"></i> untuk kebersamaan kelas</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Modal umum -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Judul</h3>
+      <button class="modal-close" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-outline" id="modalCancelBtn">Batal</button>
+      <button class="btn-sm btn-solid" id="modalSaveBtn"><i class="fa-solid fa-check"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   DATA & PENYIMPANAN (LocalStorage)
+================================================================ */
+const STORAGE_KEY = 'kelas85_babattoman_data';
+const ADMIN_PASSWORD = 'admin123'; // Password tunggal untuk login admin
+
+// Data bawaan (default) sesuai ketentuan pada brief
+const defaultData = {
+  info:{
+    sekolah:'SMP Negeri 1 Babat Toman',
+    kelas:'VIII.5',
+    jumlahSiswa:31,
+    waliKelas:'Nurmalisa',
+    jumlahMapel:10
+  },
+  siswa:[], // kosong, diisi oleh admin
+  mapel:[
+    'Pendidikan Agama','PPKn','Bahasa Indonesia','Bahasa Inggris','Matematika',
+    'Ilmu Pengetahuan Alam','Ilmu Pengetahuan Sosial','Seni Budaya','PJOK','Prakarya'
+  ],
+  jadwalBesok:[
+    {jam:1, mapel:'Matematika'},
+    {jam:2, mapel:'Matematika'},
+    {jam:3, mapel:'Bahasa Indonesia'},
+    {jam:4, mapel:'IPA'},
+    {jam:5, mapel:'PJOK'},
+    {jam:6, mapel:'Seni Budaya'}
+  ],
+  piket:[
+    {hari:'Senin', nama:'Belum diatur'},
+    {hari:'Selasa', nama:'Belum diatur'},
+    {hari:'Rabu', nama:'Belum diatur'},
+    {hari:'Kamis', nama:'Belum diatur'},
+    {hari:'Jumat', nama:'Belum diatur'},
+    {hari:'Sabtu', nama:'Belum diatur'}
+  ],
+  struktur:{
+    wali:'Nurmalisa',
+    ketua:'Belum diatur',
+    wakil:'Belum diatur',
+    sekretaris:'Belum diatur',
+    bendahara:'Belum diatur'
+  },
+  galeri:[], // {caption}
+  prestasi:[], // {judul, deskripsi}
+  tentang:{
+    p1:'Kelas VIII.5 SMP Negeri 1 Babat Toman adalah kelas yang kompak dan saling mendukung satu sama lain. Setiap siswa memiliki peran dalam menciptakan suasana belajar yang nyaman dan menyenangkan.',
+    p2:'Kami percaya bahwa belajar bersama membuat setiap tantangan terasa lebih ringan. Dengan semangat kekeluargaan, kelas ini terus berusaha berkarya dan berprestasi di berbagai bidang.',
+    p3:'Kekompakan adalah kekuatan kami. Kami saling membantu dalam belajar, berbagi ide dalam berkarya, dan tumbuh bersama sebagai satu keluarga besar VIII.5.',
+    quote:'"Belajar bersama, tumbuh bersama, menuju kelulusan dengan kenangan terbaik."'
+  },
+  footer:{
+    deskripsi:'Website resmi Kelas VIII.5 SMP Negeri 1 Babat Toman. Tempat kami berbagi informasi, kegiatan, dan kebersamaan.',
+    alamat:'Babat Toman, Musi Banyuasin'
+  },
+  siteActive:true // Status situs — dikontrol Admin secara realtime
+};
+
+let data = loadData();
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(defaultData));
+    const parsed = JSON.parse(raw);
+    // Gabungkan dengan default agar field baru tetap tersedia
+    return Object.assign({}, JSON.parse(JSON.stringify(defaultData)), parsed);
+  }catch(e){
+    console.error('Gagal memuat data, menggunakan data bawaan.', e);
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+}
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){
+    console.error('Gagal menyimpan data.', e);
+    showToast('Gagal menyimpan data ke perangkat.', 'error');
+  }
+}
+
+/* ================================================================
+   TOAST NOTIFICATION
+================================================================ */
+function showToast(message, type='info'){
+  const wrap = document.getElementById('toastWrap');
+  const icons = { success:'fa-circle-check', error:'fa-circle-exclamation', info:'fa-circle-info' };
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{
+    el.classList.add('hide');
+    setTimeout(()=> el.remove(), 350);
+  }, 2800);
+}
+
+/* ================================================================
+   LOADING SCREEN
+================================================================ */
+window.addEventListener('load', ()=>{
+  const loader = document.getElementById('loading-screen');
+  setTimeout(()=> loader.classList.add('hide'), 500);
+});
+
+/* ================================================================
+   JAM DIGITAL & TANGGAL OTOMATIS
+================================================================ */
+const hariList = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const bulanList = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function updateClock(){
+  const now = new Date();
+  const jam = String(now.getHours()).padStart(2,'0');
+  const menit = String(now.getMinutes()).padStart(2,'0');
+  const detik = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('liveClock').textContent = `${jam}:${menit}:${detik}`;
+  const tgl = `${hariList[now.getDay()]}, ${now.getDate()} ${bulanList[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('liveDate').textContent = tgl;
+}
+updateClock();
+setInterval(updateClock, 1000);
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+/* ================================================================
+   NAVBAR: sticky blur, mobile toggle, smooth scroll aktif
+================================================================ */
+const navbar = document.getElementById('navbar');
+const navMenu = document.getElementById('navMenu');
+const navToggle = document.getElementById('navToggle');
+const navOverlay = document.getElementById('navOverlay');
+
+window.addEventListener('scroll', ()=>{
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 400);
+});
+
+navToggle.addEventListener('click', ()=>{
+  navMenu.classList.toggle('open');
+  navOverlay.classList.toggle('active');
+});
+navOverlay.addEventListener('click', ()=>{
+  navMenu.classList.remove('open');
+  navOverlay.classList.remove('active');
+});
+document.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-link').forEach(l=> l.classList.remove('active'));
+    link.classList.add('active');
+    navMenu.classList.remove('open');
+    navOverlay.classList.remove('active');
+  });
+});
+
+/* ================================================================
+   BACK TO TOP
+================================================================ */
+document.getElementById('back-to-top').addEventListener('click', ()=>{
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ================================================================
+   RIPPLE EFFECT PADA TOMBOL
+================================================================ */
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('[data-ripple], .btn, .btn-sm');
+  if(!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height);
+  ripple.className = 'ripple';
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+  btn.style.position = btn.style.position || 'relative';
+  btn.appendChild(ripple);
+  setTimeout(()=> ripple.remove(), 600);
+});
+
+/* ================================================================
+   SCROLL REVEAL ANIMATION (Intersection Observer)
+================================================================ */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold:0.15 });
+document.querySelectorAll('.reveal').forEach(el=> revealObserver.observe(el));
+
+/* ================================================================
+   COUNTER NUMBER ANIMATION
+================================================================ */
+function animateCounter(el){
+  const target = parseInt(el.getAttribute('data-count'), 10);
+  let current = 0;
+  const duration = 1200;
+  const stepTime = 16;
+  const steps = duration / stepTime;
+  const increment = target / steps;
+  const timer = setInterval(()=>{
+    current += increment;
+    if(current >= target){
+      el.textContent = target;
+      clearInterval(timer);
+    }else{
+      el.textContent = Math.floor(current);
+    }
+  }, stepTime);
+}
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting && !entry.target.dataset.counted){
+      entry.target.dataset.counted = 'true';
+      animateCounter(entry.target);
+    }
+  });
+}, { threshold:0.4 });
+document.querySelectorAll('.stat-number[data-count]').forEach(el=> counterObserver.observe(el));
+
+/* ================================================================
+   RENDER: Informasi umum ke berbagai elemen tampilan
+================================================================ */
+function renderInfo(){
+  document.getElementById('heroWali').textContent = data.info.waliKelas;
+  document.getElementById('statWali').textContent = data.info.waliKelas;
+  document.querySelector('.stat-number[data-count="31"]')?.setAttribute('data-count', data.info.jumlahSiswa);
+  document.querySelectorAll('.stat-card')[1].querySelector('.stat-number').setAttribute('data-count', data.info.jumlahMapel);
+}
+
+/* ================================================================
+   RENDER: Daftar Siswa (publik)
+================================================================ */
+function initials(nama){
+  return nama.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+}
+
+function renderSiswa(){
+  const grid = document.getElementById('siswaGrid');
+  if(data.siswa.length === 0){
+    grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-user-slash"></i>Belum ada data siswa. Admin dapat menambahkan melalui panel Admin.</div>`;
+    return;
+  }
+  grid.innerHTML = data.siswa.map((s,i)=>`
+    <div class="card siswa-card reveal visible">
+      <div class="siswa-avatar">${initials(s.nama)}</div>
+      <div class="siswa-name">${s.nama}</div>
+      <div class="siswa-no">No. Absen ${s.no || (i+1)}</div>
+    </div>
+  `).join('');
+}
+
+/* ================================================================
+   RENDER: Mata Pelajaran (publik)
+================================================================ */
+function renderMapel(){
+  const grid = document.getElementById('mapelGrid');
+  if(data.mapel.length === 0){
+    grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-book"></i>Belum ada data mata pelajaran.</div>`;
+    return;
+  }
+  grid.innerHTML = data.mapel.map(m=>`
+    <div class="card mapel-card reveal visible">
+      <div class="mapel-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+      <div class="mapel-name">${m}</div>
+    </div>
+  `).join('');
+}
+
+/* ================================================================
+   RENDER: Jadwal Besok (publik)
+================================================================ */
+function renderJadwalBesok(){
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const namaHari = hariList[tomorrow.getDay()];
+  const label = `${namaHari}, ${tomorrow.getDate()} ${bulanList[tomorrow.getMonth()]} ${tomorrow.getFullYear()}`;
+  document.getElementById('jadwalBesokLabel').innerHTML = `<i class="fa-solid fa-clock"></i> ${label}`;
+
+  const list = document.getElementById('jadwalBesokList');
+  if(namaHari === 'Minggu'){
+    list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-mug-hot"></i>Besok hari Minggu, tidak ada jadwal pelajaran.</div>`;
+    return;
+  }
+  if(data.jadwalBesok.length === 0){
+    list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-calendar-xmark"></i>Jadwal belum diatur oleh admin.</div>`;
+    return;
+  }
+  list.innerHTML = data.jadwalBesok.map(j=>`
+    <div class="jadwal-row">
+      <div class="jam-badge">${j.jam}</div>
+      <div class="jadwal-mapel">${j.mapel}</div>
+    </div>
+  `).join('');
+}
+
+/* ================================================================
+   RENDER: Jadwal Piket (publik)
+================================================================ */
+function renderPiket(){
+  const list = document.getElementById('piketList');
+  if(data.piket.length === 0){
+    list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-broom"></i>Belum ada data piket.</div>`;
+    return;
+  }
+  list.innerHTML = data.piket.map(p=>`
+    <div class="piket-row">
+      <div class="piket-hari"><i class="fa-solid fa-calendar-day" style="color:var(--cyan); margin-right:8px;"></i>${p.hari}</div>
+      <div class="piket-nama">${p.nama}</div>
+    </div>
+  `).join('');
+}
+
+/* ================================================================
+   RENDER: Struktur Kelas (publik)
+================================================================ */
+function renderStruktur(){
+  const wrap = document.getElementById('strukturWrap');
+  const s = data.struktur;
+  wrap.innerHTML = `
+    <div class="struktur-top">
+      <div class="card struktur-card wali reveal visible">
+        <div class="struktur-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="struktur-role">Wali Kelas</div>
+        <div class="struktur-name">${s.wali}</div>
+      </div>
+    </div>
+    <div class="struktur-row">
+      <div class="card struktur-card reveal visible">
+        <div class="struktur-icon"><i class="fa-solid fa-crown"></i></div>
+        <div class="struktur-role">Ketua Kelas</div>
+        <div class="struktur-name">${s.ketua}</div>
+      </div>
+      <div class="card struktur-card reveal visible">
+        <div class="struktur-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <div class="struktur-role">Wakil Ketua</div>
+        <div class="struktur-name">${s.wakil}</div>
+      </div>
+    </div>
+    <div class="struktur-row">
+      <div class="card struktur-card reveal visible">
+        <div class="struktur-icon"><i class="fa-solid fa-pen"></i></div>
+        <div class="struktur-role">Sekretaris</div>
+        <div class="struktur-name">${s.sekretaris}</div>
+      </div>
+      <div class="card struktur-card reveal visible">
+        <div class="struktur-icon"><i class="fa-solid fa-coins"></i></div>
+        <div class="struktur-role">Bendahara</div>
+        <div class="struktur-name">${s.bendahara}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ================================================================
+   RENDER: Galeri & Prestasi (publik) - kosong sesuai data
+================================================================ */
+function renderGaleri(){
+  const grid = document.getElementById('galeriGrid');
+  if(data.galeri.length === 0){
+    grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-image"></i>Belum ada foto.</div>`;
+    return;
+  }
+  grid.innerHTML = data.galeri.map(g=>{
+    const caption = typeof g === 'string' ? g : (g.caption || '');
+    return `<div class="galeri-item reveal visible" style="display:flex; align-items:flex-end; padding:14px;">
+      <span style="color:#fff; font-size:13px; font-weight:600; text-shadow:0 2px 6px rgba(0,0,0,0.4);">${caption}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderPrestasi(){
+  const grid = document.getElementById('prestasiGrid');
+  if(data.prestasi.length === 0){
+    grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-trophy"></i>Belum ada prestasi.</div>`;
+    return;
+  }
+  grid.innerHTML = data.prestasi.map(p=>{
+    const judul = typeof p === 'string' ? p : p.judul;
+    const deskripsi = typeof p === 'string' ? '' : (p.deskripsi || '');
+    return `
+    <div class="card prestasi-card reveal visible">
+      <i class="fa-solid fa-medal" style="color:var(--cyan); font-size:22px;"></i>
+      <div>
+        <div style="font-weight:600;">${judul}</div>
+        ${deskripsi ? `<div style="color:var(--muted); font-size:13.5px; margin-top:4px;">${deskripsi}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ================================================================
+   RENDER: Teks Tentang & Footer (publik)
+================================================================ */
+function renderTentang(){
+  document.getElementById('tentangP1').textContent = data.tentang.p1;
+  document.getElementById('tentangP2').textContent = data.tentang.p2;
+  document.getElementById('tentangP3').textContent = data.tentang.p3;
+  document.getElementById('tentangQuote').textContent = data.tentang.quote;
+  document.getElementById('footerDeskripsi').textContent = data.footer.deskripsi;
+  document.getElementById('footerAlamat').textContent = data.footer.alamat;
+}
+
+/* ================================================================
+   MODE SITUS: aktif / nonaktif (realtime lintas tab pada browser ini)
+================================================================ */
+function updateSiteStatus(){
+  const overlay = document.getElementById('maintenanceOverlay');
+  const isAdmin = sessionStorage.getItem('kelas85_admin_logged') === 'true';
+  const bypass = sessionStorage.getItem('kelas85_bypass_maintenance') === 'true';
+  if(!data.siteActive && !isAdmin && !bypass){
+    overlay.classList.add('active');
+  }else{
+    overlay.classList.remove('active');
+  }
+}
+
+function syncSiteStatusSwitch(){
+  const btn = document.getElementById('siteStatusBtn');
+  const label = document.getElementById('siteStatusLabel');
+  if(data.siteActive){
+    label.textContent = 'Nonaktifkan Situs';
+    btn.classList.remove('btn-cyan');
+    btn.classList.add('btn-danger');
+  }else{
+    label.textContent = 'Aktifkan Situs';
+    btn.classList.remove('btn-danger');
+    btn.classList.add('btn-cyan');
+  }
+}
+
+/* ================================================================
+   RENDER SEMUA (publik)
+================================================================ */
+function renderAll(){
+  renderInfo();
+  renderSiswa();
+  renderMapel();
+  renderJadwalBesok();
+  renderPiket();
+  renderStruktur();
+  renderGaleri();
+  renderPrestasi();
+  renderTentang();
+  updateSiteStatus();
+}
+renderAll();
+
+/* Dengarkan perubahan LocalStorage dari tab/jendela lain di browser yang sama,
+   supaya perubahan Admin (termasuk mode nonaktif situs) terasa realtime. */
+window.addEventListener('storage', (e)=>{
+  if(e.key === STORAGE_KEY){
+    data = loadData();
+    renderAll();
+  }
+});
+
+/* ================================================================
+   MODAL UMUM (reusable)
+================================================================ */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalSaveBtn = document.getElementById('modalSaveBtn');
+const modalCancelBtn = document.getElementById('modalCancelBtn');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+let currentModalOnSave = null;
+
+function openModal({title, fieldsHtml, onSave}){
+  modalTitle.textContent = title;
+  modalBody.innerHTML = fieldsHtml;
+  currentModalOnSave = onSave;
+  modalOverlay.classList.add('active');
+}
+function closeModal(){
+  modalOverlay.classList.remove('active');
+  currentModalOnSave = null;
+}
+modalCancelBtn.addEventListener('click', closeModal);
+modalCloseBtn.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
+modalSaveBtn.addEventListener('click', ()=>{
+  if(typeof currentModalOnSave === 'function'){
+    const success = currentModalOnSave();
+    if(success !== false) closeModal();
+  }
+});
+
+/* ================================================================
+   ADMIN: LOGIN & LOGOUT
+================================================================ */
+const loginForm = document.getElementById('loginForm');
+const loginError = document.getElementById('loginError');
+const adminLoginWrap = document.getElementById('adminLoginWrap');
+const adminDashboard = document.getElementById('adminDashboard');
+
+function checkAdminSession(){
+  if(sessionStorage.getItem('kelas85_admin_logged') === 'true'){
+    showDashboard();
+  }
+}
+
+function showDashboard(){
+  adminLoginWrap.style.display = 'none';
+  adminDashboard.classList.add('active');
+  fillAdminForms();
+  renderAdminSiswa();
+  renderAdminMapel();
+  renderAdminJadwal();
+  renderAdminPiket();
+  renderAdminGaleri();
+  renderAdminPrestasi();
+  syncSiteStatusSwitch();
+}
+
+function showLogin(){
+  adminLoginWrap.style.display = 'block';
+  adminDashboard.classList.remove('active');
+}
+
+loginForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const p = document.getElementById('loginPassword').value;
+  if(p === ADMIN_PASSWORD){
+    loginError.style.display = 'none';
+    sessionStorage.setItem('kelas85_admin_logged', 'true');
+    sessionStorage.removeItem('kelas85_bypass_maintenance');
+    showToast('Berhasil masuk sebagai Admin.', 'success');
+    showDashboard();
+    updateSiteStatus();
+    loginForm.reset();
+  }else{
+    loginError.style.display = 'block';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  sessionStorage.removeItem('kelas85_admin_logged');
+  showToast('Anda telah keluar.', 'info');
+  showLogin();
+  updateSiteStatus();
+});
+
+// Tombol darurat pada overlay "Situs Nonaktif" agar Admin tetap bisa masuk untuk mengaktifkan kembali situs
+document.getElementById('maintenanceLoginBtn').addEventListener('click', ()=>{
+  sessionStorage.setItem('kelas85_bypass_maintenance', 'true');
+  document.getElementById('maintenanceOverlay').classList.remove('active');
+});
+
+checkAdminSession();
+
+/* ================================================================
+   ADMIN: TAB SWITCH
+================================================================ */
+document.querySelectorAll('.admin-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.admin-tab').forEach(t=> t.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p=> p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================================================================
+   ADMIN: RESET DATA
+================================================================ */
+document.getElementById('resetDataBtn').addEventListener('click', ()=>{
+  const confirmReset = confirm('Yakin ingin mereset seluruh data ke pengaturan awal? Tindakan ini tidak dapat dibatalkan.');
+  if(!confirmReset) return;
+  data = JSON.parse(JSON.stringify(defaultData));
+  saveData();
+  renderAll();
+  fillAdminForms();
+  renderAdminSiswa();
+  renderAdminMapel();
+  renderAdminJadwal();
+  renderAdminPiket();
+  renderAdminGaleri();
+  renderAdminPrestasi();
+  syncSiteStatusSwitch();
+  showToast('Seluruh data berhasil direset.', 'success');
+});
+
+/* ================================================================
+   ADMIN: INFORMASI KELAS
+================================================================ */
+function fillAdminForms(){
+  document.getElementById('infoSekolah').value = data.info.sekolah;
+  document.getElementById('infoKelas').value = data.info.kelas;
+  document.getElementById('infoWali').value = data.info.waliKelas;
+  document.getElementById('infoJumlahSiswa').value = data.info.jumlahSiswa;
+  document.getElementById('infoJumlahMapel').value = data.info.jumlahMapel;
+
+  document.getElementById('strukturWali').value = data.struktur.wali;
+  document.getElementById('strukturKetua').value = data.struktur.ketua;
+  document.getElementById('strukturWakil').value = data.struktur.wakil;
+  document.getElementById('strukturSekretaris').value = data.struktur.sekretaris;
+  document.getElementById('strukturBendahara').value = data.struktur.bendahara;
+
+  document.getElementById('tentangFldP1').value = data.tentang.p1;
+  document.getElementById('tentangFldP2').value = data.tentang.p2;
+  document.getElementById('tentangFldP3').value = data.tentang.p3;
+  document.getElementById('tentangFldQuote').value = data.tentang.quote;
+  document.getElementById('footerFldDeskripsi').value = data.footer.deskripsi;
+  document.getElementById('footerFldAlamat').value = data.footer.alamat;
+}
+
+document.getElementById('saveInfoBtn').addEventListener('click', ()=>{
+  data.info.sekolah = document.getElementById('infoSekolah').value.trim() || data.info.sekolah;
+  data.info.kelas = document.getElementById('infoKelas').value.trim() || data.info.kelas;
+  data.info.waliKelas = document.getElementById('infoWali').value.trim() || data.info.waliKelas;
+  data.info.jumlahSiswa = parseInt(document.getElementById('infoJumlahSiswa').value, 10) || data.info.jumlahSiswa;
+  data.info.jumlahMapel = parseInt(document.getElementById('infoJumlahMapel').value, 10) || data.info.jumlahMapel;
+  // Sinkronkan wali kelas dengan struktur juga
+  data.struktur.wali = data.info.waliKelas;
+  saveData();
+  renderAll();
+  showToast('Informasi kelas berhasil disimpan.', 'success');
+});
+
+/* ================================================================
+   ADMIN: STRUKTUR KELAS
+================================================================ */
+document.getElementById('saveStrukturBtn').addEventListener('click', ()=>{
+  data.struktur.wali = document.getElementById('strukturWali').value.trim() || data.struktur.wali;
+  data.struktur.ketua = document.getElementById('strukturKetua').value.trim() || 'Belum diatur';
+  data.struktur.wakil = document.getElementById('strukturWakil').value.trim() || 'Belum diatur';
+  data.struktur.sekretaris = document.getElementById('strukturSekretaris').value.trim() || 'Belum diatur';
+  data.struktur.bendahara = document.getElementById('strukturBendahara').value.trim() || 'Belum diatur';
+  data.info.waliKelas = data.struktur.wali;
+  saveData();
+  renderAll();
+  showToast('Struktur kelas berhasil disimpan.', 'success');
+});
+
+/* ================================================================
+   ADMIN: TEKS TENTANG & FOOTER
+================================================================ */
+document.getElementById('saveTentangBtn').addEventListener('click', ()=>{
+  data.tentang.p1 = document.getElementById('tentangFldP1').value.trim() || data.tentang.p1;
+  data.tentang.p2 = document.getElementById('tentangFldP2').value.trim() || data.tentang.p2;
+  data.tentang.p3 = document.getElementById('tentangFldP3').value.trim() || data.tentang.p3;
+  data.tentang.quote = document.getElementById('tentangFldQuote').value.trim() || data.tentang.quote;
+  data.footer.deskripsi = document.getElementById('footerFldDeskripsi').value.trim() || data.footer.deskripsi;
+  data.footer.alamat = document.getElementById('footerFldAlamat').value.trim() || data.footer.alamat;
+  saveData();
+  renderAll();
+  showToast('Teks Tentang & Footer berhasil disimpan.', 'success');
+});
+
+/* ================================================================
+   ADMIN: KELOLA GALERI (Tambah / Edit / Hapus)
+================================================================ */
+function renderAdminGaleri(){
+  const list = document.getElementById('adminGaleriList');
+  if(data.galeri.length === 0){
+    list.innerHTML = `<p style="color:var(--muted); font-size:14px;">Belum ada foto di galeri.</p>`;
+    return;
+  }
+  list.innerHTML = data.galeri.map((g,i)=>{
+    const caption = typeof g === 'string' ? g : (g.caption || '');
+    return `
+    <div class="admin-list-row">
+      <div class="admin-list-info">${caption}</div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-galeri="${i}"><i class="fa-solid fa-pen"></i></button>
+        <button class="icon-btn danger" data-del-galeri="${i}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function galeriFormHtml(caption){
+  return `<div class="form-group"><label>Keterangan Foto</label><input type="text" id="fldGaleriCaption" value="${caption || ''}" placeholder="Contoh: Kegiatan Class Meeting"></div>`;
+}
+
+document.getElementById('addGaleriBtn').addEventListener('click', ()=>{
+  openModal({
+    title:'Tambah Foto Galeri',
+    fieldsHtml: galeriFormHtml(''),
+    onSave: ()=>{
+      const val = document.getElementById('fldGaleriCaption').value.trim();
+      if(!val){ showToast('Keterangan foto wajib diisi.', 'error'); return false; }
+      data.galeri.push({ caption: val });
+      saveData(); renderGaleri(); renderAdminGaleri();
+      showToast('Foto berhasil ditambahkan.', 'success');
+    }
+  });
+});
+
+document.getElementById('adminGaleriList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-galeri]');
+  const delBtn = e.target.closest('[data-del-galeri]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editGaleri, 10);
+    const g = data.galeri[idx];
+    const caption = typeof g === 'string' ? g : g.caption;
+    openModal({
+      title:'Edit Foto Galeri',
+      fieldsHtml: galeriFormHtml(caption),
+      onSave: ()=>{
+        const val = document.getElementById('fldGaleriCaption').value.trim();
+        if(!val){ showToast('Keterangan foto wajib diisi.', 'error'); return false; }
+        data.galeri[idx] = { caption: val };
+        saveData(); renderGaleri(); renderAdminGaleri();
+        showToast('Foto berhasil diperbarui.', 'success');
+      }
+    });
+  }
+  if(delBtn){
+    const idx = parseInt(delBtn.dataset.delGaleri, 10);
+    if(confirm('Hapus foto ini dari galeri?')){
+      data.galeri.splice(idx,1);
+      saveData(); renderGaleri(); renderAdminGaleri();
+      showToast('Foto berhasil dihapus.', 'success');
+    }
+  }
+});
+
+/* ================================================================
+   ADMIN: KELOLA PRESTASI (Tambah / Edit / Hapus)
+================================================================ */
+function renderAdminPrestasi(){
+  const list = document.getElementById('adminPrestasiList');
+  if(data.prestasi.length === 0){
+    list.innerHTML = `<p style="color:var(--muted); font-size:14px;">Belum ada prestasi.</p>`;
+    return;
+  }
+  list.innerHTML = data.prestasi.map((p,i)=>{
+    const judul = typeof p === 'string' ? p : p.judul;
+    const deskripsi = typeof p === 'string' ? '' : (p.deskripsi || '');
+    return `
+    <div class="admin-list-row">
+      <div class="admin-list-info">${judul}<small>${deskripsi}</small></div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-prestasi="${i}"><i class="fa-solid fa-pen"></i></button>
+        <button class="icon-btn danger" data-del-prestasi="${i}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function prestasiFormHtml(p){
+  const judul = p ? (typeof p === 'string' ? p : p.judul) : '';
+  const deskripsi = p ? (typeof p === 'string' ? '' : (p.deskripsi || '')) : '';
+  return `
+    <div class="form-group"><label>Judul Prestasi</label><input type="text" id="fldPrestasiJudul" value="${judul}" placeholder="Contoh: Juara 1 Lomba Cerdas Cermat"></div>
+    <div class="form-group"><label>Keterangan (opsional)</label><input type="text" id="fldPrestasiDeskripsi" value="${deskripsi}" placeholder="Contoh: Tingkat Kecamatan, 2026"></div>
+  `;
+}
+
+document.getElementById('addPrestasiBtn').addEventListener('click', ()=>{
+  openModal({
+    title:'Tambah Prestasi',
+    fieldsHtml: prestasiFormHtml(null),
+    onSave: ()=>{
+      const judul = document.getElementById('fldPrestasiJudul').value.trim();
+      const deskripsi = document.getElementById('fldPrestasiDeskripsi').value.trim();
+      if(!judul){ showToast('Judul prestasi wajib diisi.', 'error'); return false; }
+      data.prestasi.push({ judul, deskripsi });
+      saveData(); renderPrestasi(); renderAdminPrestasi();
+      showToast('Prestasi berhasil ditambahkan.', 'success');
+    }
+  });
+});
+
+document.getElementById('adminPrestasiList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-prestasi]');
+  const delBtn = e.target.closest('[data-del-prestasi]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editPrestasi, 10);
+    openModal({
+      title:'Edit Prestasi',
+      fieldsHtml: prestasiFormHtml(data.prestasi[idx]),
+      onSave: ()=>{
+        const judul = document.getElementById('fldPrestasiJudul').value.trim();
+        const deskripsi = document.getElementById('fldPrestasiDeskripsi').value.trim();
+        if(!judul){ showToast('Judul prestasi wajib diisi.', 'error'); return false; }
+        data.prestasi[idx] = { judul, deskripsi };
+        saveData(); renderPrestasi(); renderAdminPrestasi();
+        showToast('Prestasi berhasil diperbarui.', 'success');
+      }
+    });
+  }
+  if(delBtn){
+    const idx = parseInt(delBtn.dataset.delPrestasi, 10);
+    if(confirm('Hapus prestasi ini?')){
+      data.prestasi.splice(idx,1);
+      saveData(); renderPrestasi(); renderAdminPrestasi();
+      showToast('Prestasi berhasil dihapus.', 'success');
+    }
+  }
+});
+
+/* ================================================================
+   ADMIN: STATUS SITUS (Aktif / Nonaktif) — realtime lintas tab
+================================================================ */
+document.getElementById('siteStatusBtn').addEventListener('click', ()=>{
+  const willDeactivate = data.siteActive;
+  const msg = willDeactivate
+    ? 'Nonaktifkan situs sekarang? Pengunjung akan melihat halaman "Situs Sedang Nonaktif".'
+    : 'Aktifkan kembali situs sekarang?';
+  if(!confirm(msg)) return;
+  data.siteActive = !data.siteActive;
+  saveData();
+  syncSiteStatusSwitch();
+  updateSiteStatus();
+  showToast(data.siteActive ? 'Situs berhasil diaktifkan kembali.' : 'Situs berhasil dinonaktifkan.', data.siteActive ? 'success' : 'info');
+});
+
+/* ================================================================
+   ADMIN: KELOLA SISWA (Tambah / Edit / Hapus)
+================================================================ */
+function renderAdminSiswa(){
+  const list = document.getElementById('adminSiswaList');
+  if(data.siswa.length === 0){
+    list.innerHTML = `<p style="color:var(--muted); font-size:14px;">Belum ada data siswa. Klik "Tambah Siswa" untuk menambahkan.</p>`;
+    return;
+  }
+  list.innerHTML = data.siswa.map((s,i)=>`
+    <div class="admin-list-row">
+      <div class="admin-list-info">${s.nama}<small>No. Absen ${s.no || (i+1)}</small></div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-siswa="${i}"><i class="fa-solid fa-pen"></i></button>
+        <button class="icon-btn danger" data-del-siswa="${i}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function siswaFormHtml(s){
+  return `
+    <div class="form-group"><label>Nama Lengkap</label><input type="text" id="fldSiswaNama" value="${s ? s.nama : ''}" placeholder="Masukkan nama siswa"></div>
+    <div class="form-group"><label>Nomor Absen</label><input type="number" id="fldSiswaNo" value="${s ? (s.no || '') : ''}" placeholder="Contoh: 1"></div>
+  `;
+}
+
+document.getElementById('addSiswaBtn').addEventListener('click', ()=>{
+  openModal({
+    title:'Tambah Siswa',
+    fieldsHtml: siswaFormHtml(null),
+    onSave: ()=>{
+      const nama = document.getElementById('fldSiswaNama').value.trim();
+      const no = document.getElementById('fldSiswaNo').value.trim();
+      if(!nama){ showToast('Nama siswa wajib diisi.', 'error'); return false; }
+      data.siswa.push({ nama, no: no || (data.siswa.length+1) });
+      saveData(); renderSiswa(); renderAdminSiswa();
+      showToast('Siswa berhasil ditambahkan.', 'success');
+    }
+  });
+});
+
+document.getElementById('adminSiswaList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-siswa]');
+  const delBtn = e.target.closest('[data-del-siswa]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editSiswa, 10);
+    const s = data.siswa[idx];
+    openModal({
+      title:'Edit Siswa',
+      fieldsHtml: siswaFormHtml(s),
+      onSave: ()=>{
+        const nama = document.getElementById('fldSiswaNama').value.trim();
+        const no = document.getElementById('fldSiswaNo').value.trim();
+        if(!nama){ showToast('Nama siswa wajib diisi.', 'error'); return false; }
+        data.siswa[idx] = { nama, no: no || s.no };
+        saveData(); renderSiswa(); renderAdminSiswa();
+        showToast('Data siswa berhasil diperbarui.', 'success');
+      }
+    });
+  }
+  if(delBtn){
+    const idx = parseInt(delBtn.dataset.delSiswa, 10);
+    if(confirm(`Hapus siswa "${data.siswa[idx].nama}" dari daftar?`)){
+      data.siswa.splice(idx,1);
+      saveData(); renderSiswa(); renderAdminSiswa();
+      showToast('Siswa berhasil dihapus.', 'success');
+    }
+  }
+});
+
+/* ================================================================
+   ADMIN: KELOLA MATA PELAJARAN
+================================================================ */
+function renderAdminMapel(){
+  const list = document.getElementById('adminMapelList');
+  if(data.mapel.length === 0){
+    list.innerHTML = `<p style="color:var(--muted); font-size:14px;">Belum ada mata pelajaran.</p>`;
+    return;
+  }
+  list.innerHTML = data.mapel.map((m,i)=>`
+    <div class="admin-list-row">
+      <div class="admin-list-info">${m}</div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-mapel="${i}"><i class="fa-solid fa-pen"></i></button>
+        <button class="icon-btn danger" data-del-mapel="${i}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function mapelFormHtml(value){
+  return `<div class="form-group"><label>Nama Mata Pelajaran</label><input type="text" id="fldMapelNama" value="${value || ''}" placeholder="Contoh: Matematika"></div>`;
+}
+
+document.getElementById('addMapelBtn').addEventListener('click', ()=>{
+  openModal({
+    title:'Tambah Mata Pelajaran',
+    fieldsHtml: mapelFormHtml(''),
+    onSave: ()=>{
+      const val = document.getElementById('fldMapelNama').value.trim();
+      if(!val){ showToast('Nama mata pelajaran wajib diisi.', 'error'); return false; }
+      data.mapel.push(val);
+      data.info.jumlahMapel = data.mapel.length;
+      saveData(); renderMapel(); renderAdminMapel(); fillAdminForms(); renderInfo();
+      showToast('Mata pelajaran berhasil ditambahkan.', 'success');
+    }
+  });
+});
+
+document.getElementById('adminMapelList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-mapel]');
+  const delBtn = e.target.closest('[data-del-mapel]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editMapel, 10);
+    openModal({
+      title:'Edit Mata Pelajaran',
+      fieldsHtml: mapelFormHtml(data.mapel[idx]),
+      onSave: ()=>{
+        const val = document.getElementById('fldMapelNama').value.trim();
+        if(!val){ showToast('Nama mata pelajaran wajib diisi.', 'error'); return false; }
+        data.mapel[idx] = val;
+        saveData(); renderMapel(); renderAdminMapel();
+        showToast('Mata pelajaran berhasil diperbarui.', 'success');
+      }
+    });
+  }
+  if(delBtn){
+    const idx = parseInt(delBtn.dataset.delMapel, 10);
+    if(confirm(`Hapus mata pelajaran "${data.mapel[idx]}"?`)){
+      data.mapel.splice(idx,1);
+      data.info.jumlahMapel = data.mapel.length;
+      saveData(); renderMapel(); renderAdminMapel(); fillAdminForms(); renderInfo();
+      showToast('Mata pelajaran berhasil dihapus.', 'success');
+    }
+  }
+});
+
+/* ================================================================
+   ADMIN: KELOLA JADWAL BESOK
+================================================================ */
+function renderAdminJadwal(){
+  const list = document.getElementById('adminJadwalList');
+  if(data.jadwalBesok.length === 0){
+    list.innerHTML = `<p style="color:var(--muted); font-size:14px;">Belum ada jadwal.</p>`;
+    return;
+  }
+  list.innerHTML = data.jadwalBesok.map((j,i)=>`
+    <div class="admin-list-row">
+      <div class="admin-list-info">Jam ke-${j.jam}<small>${j.mapel}</small></div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-jadwal="${i}"><i class="fa-solid fa-pen"></i></button>
+        <button class="icon-btn danger" data-del-jadwal="${i}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function jadwalFormHtml(j){
+  return `
+    <div class="form-group"><label>Jam Ke</label><input type="number" id="fldJadwalJam" value="${j ? j.jam : ''}" placeholder="Contoh: 1"></div>
+    <div class="form-group"><label>Mata Pelajaran</label><input type="text" id="fldJadwalMapel" value="${j ? j.mapel : ''}" placeholder="Contoh: Matematika"></div>
+  `;
+}
+
+document.getElementById('addJadwalBtn').addEventListener('click', ()=>{
+  openModal({
+    title:'Tambah Jam Pelajaran',
+    fieldsHtml: jadwalFormHtml(null),
+    onSave: ()=>{
+      const jam = parseInt(document.getElementById('fldJadwalJam').value, 10);
+      const mapel = document.getElementById('fldJadwalMapel').value.trim();
+      if(!jam || !mapel){ showToast('Jam dan mata pelajaran wajib diisi.', 'error'); return false; }
+      data.jadwalBesok.push({ jam, mapel });
+      saveData(); renderJadwalBesok(); renderAdminJadwal();
+      showToast('Jadwal berhasil ditambahkan.', 'success');
+    }
+  });
+});
+
+document.getElementById('adminJadwalList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-jadwal]');
+  const delBtn = e.target.closest('[data-del-jadwal]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editJadwal, 10);
+    openModal({
+      title:'Edit Jam Pelajaran',
+      fieldsHtml: jadwalFormHtml(data.jadwalBesok[idx]),
+      onSave: ()=>{
+        const jam = parseInt(document.getElementById('fldJadwalJam').value, 10);
+        const mapel = document.getElementById('fldJadwalMapel').value.trim();
+        if(!jam || !mapel){ showToast('Jam dan mata pelajaran wajib diisi.', 'error'); return false; }
+        data.jadwalBesok[idx] = { jam, mapel };
+        saveData(); renderJadwalBesok(); renderAdminJadwal();
+        showToast('Jadwal berhasil diperbarui.', 'success');
+      }
+    });
+  }
+  if(delBtn){
+    const idx = parseInt(delBtn.dataset.delJadwal, 10);
+    if(confirm('Hapus jam pelajaran ini?')){
+      data.jadwalBesok.splice(idx,1);
+      saveData(); renderJadwalBesok(); renderAdminJadwal();
+      showToast('Jadwal berhasil dihapus.', 'success');
+    }
+  }
+});
+
+/* ================================================================
+   ADMIN: KELOLA JADWAL PIKET (edit nama per hari, tanpa tambah/hapus hari)
+================================================================ */
+function renderAdminPiket(){
+  const list = document.getElementById('adminPiketList');
+  list.innerHTML = data.piket.map((p,i)=>`
+    <div class="admin-list-row">
+      <div class="admin-list-info">${p.hari}<small>${p.nama}</small></div>
+      <div class="admin-list-btns">
+        <button class="icon-btn" data-edit-piket="${i}"><i class="fa-solid fa-pen"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('adminPiketList').addEventListener('click', (e)=>{
+  const editBtn = e.target.closest('[data-edit-piket]');
+  if(editBtn){
+    const idx = parseInt(editBtn.dataset.editPiket, 10);
+    const p = data.piket[idx];
+    openModal({
+      title:`Edit Piket ${p.hari}`,
+      fieldsHtml: `<div class="form-group"><label>Nama / Kelompok Piket</label><input type="text" id="fldPiketNama" value="${p.nama}" placeholder="Contoh: Kelompok 1"></div>`,
+      onSave: ()=>{
+        const val = document.getElementById('fldPiketNama').value.trim();
+        data.piket[idx].nama = val || 'Belum diatur';
+        saveData(); renderPiket(); renderAdminPiket();
+        showToast('Jadwal piket berhasil diperbarui.', 'success');
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
